@@ -2677,7 +2677,37 @@ a:focus-visible,summary:focus-visible{outline-color:var(--mk-blue)!important}
 .new-example-thumb{margin:0 0 36px;width:100%;max-width:940px}
 .new-example-thumb img{display:block;width:100%;height:auto;border-radius:8px}
 @media(max-width:767px){.new-example-label{font-size:16px!important;margin-bottom:14px!important}.new-example-thumb{margin-bottom:28px}.new-example-thumb img{border-radius:4px}}
-</style><style id="japanese-section-labels">.section-jp-label{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-size:15px;font-weight:850;line-height:1.5;letter-spacing:.06em;color:#315E70}.section-jp-label::before{content:"";width:28px;height:3px;background:#36A9E1;flex:0 0 auto}.new-answer .section-jp-label{color:#A8DDED}.new-answer .section-jp-label::before{background:#A8DDED}@media(max-width:700px){.section-jp-label{font-size:14px;margin-bottom:18px}}</style></head>
+</style><style id="japanese-section-labels">.section-jp-label{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-size:15px;font-weight:850;line-height:1.5;letter-spacing:.06em;color:#315E70}.section-jp-label::before{content:"";width:28px;height:3px;background:#36A9E1;flex:0 0 auto}.new-answer .section-jp-label{color:#A8DDED}.new-answer .section-jp-label::before{background:#A8DDED}@media(max-width:700px){.section-jp-label{font-size:14px;margin-bottom:18px}}</style><style>
+/* Cause and solution: purchasing-decision explanation */
+.logic-contrast,.logic-sequence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0 32px}
+.logic-contrast>div,.logic-sequence>div{padding:24px 25px;border-radius:12px;background:#f5f7f7;border:1px solid #e2e8e8}
+.logic-contrast>div:last-child{background:#edf5f1;border-color:#cddfd5}
+.logic-kicker,.logic-sequence span{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;color:#45675b;margin-bottom:12px}
+.logic-contrast strong,.logic-sequence strong{display:block;font-size:19px;line-height:1.55;margin-bottom:12px}
+.logic-contrast p,.logic-sequence p{margin:0!important;font-size:15px;line-height:1.85}
+.new-answer .wrap>p:not(.section-jp-label),.solution-principle .wrap>p:not(.section-jp-label){max-width:830px;margin:0 0 22px;line-height:2}
+@media(max-width:680px){.logic-contrast,.logic-sequence{grid-template-columns:1fr;gap:12px;margin:22px 0}.logic-contrast>div,.logic-sequence>div{padding:20px}.logic-contrast strong,.logic-sequence strong{font-size:17px}}
+</style>
+<style id="contrast-accessibility-fix">
+/* 明るい比較カード内の文字色を、暗背景セクションの指定から独立させる */
+.new-answer .logic-contrast > div,
+.new-answer .logic-sequence > div,
+.solution-principle .logic-contrast > div,
+.solution-principle .logic-sequence > div { color:#1c3038 !important; }
+.new-answer .logic-contrast .logic-kicker,
+.new-answer .logic-sequence span,
+.solution-principle .logic-contrast .logic-kicker,
+.solution-principle .logic-sequence span { color:#36594f !important; }
+.new-answer .logic-contrast strong,
+.new-answer .logic-sequence strong,
+.solution-principle .logic-contrast strong,
+.solution-principle .logic-sequence strong { color:#153f52 !important; }
+.new-answer .logic-contrast p,
+.new-answer .logic-sequence p,
+.solution-principle .logic-contrast p,
+.solution-principle .logic-sequence p { color:#263b43 !important; opacity:1 !important; }
+</style>
+</head>
 <body><a class="skip-link" href="#main-content">本文へ移動</a>
 <header class="topbar" role="banner">
 <div class="inner">
@@ -2704,7 +2734,20 @@ a:focus-visible,summary:focus-visible{outline-color:var(--mk-blue)!important}
 </div>
 </div>
 </div>
-</section><section class="new-answer" data-judgment-id="J02-cause" id="cause"><div class="wrap"><p class="section-jp-label">成果が伸びない原因</p><h2>商品の良さは伝わっている。<br/>でも、「買う理由」になっていない。</h2><p>写真やデザインで商品の特徴や使い方が伝わっても、読者が「自分に必要だ」と感じる理由まで伝わるとは限りません。さらに、欲しいと思った後の疑問が解消されなければ、応援購入の決断は止まります。</p></div></section><section class="solution-principle" data-judgment-id="J02-solution" id="approach"><div class="wrap"><p class="section-jp-label">解決の考え方</p><h2>「買う理由」を先に設計し、<br/>購入決断まで途切れさせない。</h2><p>まず、誰がその商品を何のために欲しくなるのかを定める<strong>「コンセプト設計」</strong>。次に、その価値が伝わった読者の疑問に順番に答え、購入判断を進める<strong>「構成設計」</strong>。小西マーケティングは、この2つを決めてから写真・コピー・デザインを制作します。</p></div></section><section aria-labelledby="hero-results-title" class="hero-results" data-judgment-id="J03" id="hero-results">
+</section><section class="new-answer" data-judgment-id="J02-cause" id="cause"><div class="wrap"><p class="section-jp-label">成果が伸びない原因</p><h2>伝えたいことを全部載せても、<br/>「欲しい」にはつながらない。</h2>
+<p>商品の特徴を整理し、写真を撮り、分かりやすい説明をつける。ページ制作としては自然な進め方です。けれど、そこで完成するのはまず<strong>「商品について分かるページ」</strong>です。</p>
+<p>購入する人が知りたいのは、商品情報そのものだけではありません。<strong>「それを手に入れると、自分にとって何が変わるのか」</strong>。この答えが見えないと、機能や性能を理解しても「良さそう」で止まります。</p>
+<div class="logic-contrast"><div><span class="logic-kicker">商品説明を起点にすると</span><strong>機能 → 特徴 → 使い方</strong><p>情報は増える。しかし、何を理由に欲しくなるのかは読者に委ねられる。</p></div><div><span class="logic-kicker">購入理由を起点にすると</span><strong>欲しい結果 → その結果を実現する根拠</strong><p>先に「自分に必要だ」と感じられれば、機能や仕様が選ぶための理由になる。</p></div></div>
+<p>ここに、写真やデザインを磨くだけでは埋まらないズレがあります。<strong>伝え方を改善することと、何を購入理由として伝えるかを決めることは、別の仕事</strong>だからです。後者が定まらないまま前者を改善しても、商品説明が上手になるだけで終わりかねません。</p>
+<p>さらに、欲しいと思えた読者にも、次の判断が残ります。「本当にその結果が得られる？」「自分の使い方でも大丈夫？」「この価格で選んでいい？」。答えが必要になった場所で見つからなければ、気持ちが動いていても購入は止まります。</p>
+<p><strong>つまり、ページの問題は情報の量だけではない。</strong>「欲しい理由」が成立しているか。そして、その後の購入判断が途切れていないか。ここを設計せずに、見栄えや説明量だけを調整しても、原因には届かないのです。</p></div></section><section class="solution-principle" data-judgment-id="J02-solution" id="approach"><div class="wrap"><p class="section-jp-label">解決の考え方</p><h2>商品を説明する順番ではなく、<br/>人が買いたくなる順番でつくる。</h2>
+<p>最初に決めるのは「一番目立つ機能」ではありません。<strong>その商品を、誰が、何を得るために選ぶのか。</strong>困りごとの解消なのか、今までできなかったことができる体験なのか。商品が実現できる結果から、欲しくなる理由を定めます。</p>
+<p>例えば「軽い」という仕様。数字だけなら比較材料です。しかし、持ち運ぶ場面で負担を減らしたい人にとっては、初めて<strong>その商品を選ぶ理由</strong>になります。同じ機能でも、先に何を欲しいと思っているかで意味が変わる。これが、コンセプトを先に設計する理由です。</p>
+<div class="logic-sequence"><div><span>01｜欲しい理由を成立させる</span><strong>「良さそう」から「自分に欲しい」へ</strong><p>商品で得られる具体的な結果を示し、機能をその結果につながる根拠として見せる。</p></div><div><span>02｜購入までの疑問を解消する</span><strong>「欲しい。でも…」から「これなら選べる」へ</strong><p>読者が次に確かめたいことに合わせ、構造・使用場面・条件・価格の判断材料を置く。</p></div></div>
+<p>ただ機能を並べるのではなく、<strong>「この結果が欲しい」→「どうして実現できる？」→「自分にも合う？」</strong>と、読み手の中で生まれる問いを追います。実現の仕組みを知りたくなったときに構造を見せる。使えるか確かめたくなったときに使用場面を見せる。こうすると同じ写真や仕様が、単なる紹介ではなく、購入を前へ進める答えになります。</p>
+<p>商品によって入口は変わります。困りごとの原因が分からない人には、まず解決できる理由を理解してもらう必要がある。新しい体験に惹かれる人には、先にその体験を欲しいと思ってもらう方が自然です。<strong>どこから説明し、何を先に納得してもらうかを決める。</strong>これが構成設計です。</p>
+<p>こうして購入までの道筋を決めてから、写真・コピー・デザインを制作する。だから各素材に「何を伝えるか」だけでなく、<strong>「読者のどの判断を進めるか」</strong>という役割が生まれます。</p>
+<p>小西マーケティングは、このコンセプト設計と構成設計から制作まで一貫して担当します。続く事例では、<strong>商品の見せ方を変えたことではなく、何を欲しい理由として成立させたのか</strong>に注目してご覧ください。</p></div></section><section aria-labelledby="hero-results-title" class="hero-results" data-judgment-id="J03" id="hero-results">
 <div class="wrap hero-results-inner">
 <div class="hero-results-top">
 <div class="hero-results-main">
@@ -2717,7 +2760,7 @@ a:focus-visible,summary:focus-visible{outline-color:var(--mk-blue)!important}
 <div class="hero-result-stat"><strong>4億円超</strong><span>累計応援購入額</span></div>
 <div class="hero-result-stat"><strong>6,600万円</strong><span>最高応援購入額</span></div>
 <div class="hero-result-stat"><strong>3回</strong><span>Makuake総合1位</span></div>
-<div class="hero-result-stat hero-result-stat--prelaunch"><strong>約9割</strong><span>公開前の事前集客なし</span></div>
+
 </div>
 <div aria-label="広告効率と申込率の実績" class="hero-results-efficiency">
 <div class="hero-results-efficiency-head">
