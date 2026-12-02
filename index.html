@@ -223,8 +223,8 @@ body:has(#consultDiagnosis:checked) .submit-label-diagnosis{display:inline!impor
 <div class="disc mode-consultation">※内容を確認後、2営業日以内にメールでご連絡します。<br/>※営業電話は行いません。</div>
 <div aria-live="polite" class="status" id="formStatus" role="status"></div>
 </form>
-<div class="success" id="formSuccessDiag"><h3>無料ページ診断の送信処理が完了しました。</h3><p>受付結果はこの画面では確認できません。2営業日以内に返信がない場合は、お手数ですが再度お問い合わせください。</p></div>
-<div class="success" id="formSuccessConsult"><h3>事業相談の送信処理が完了しました。</h3><p>受付結果はこの画面では確認できません。2営業日以内に返信がない場合は、お手数ですが再度お問い合わせください。</p></div>
+<div class="success" id="formSuccessDiag"><h3>無料ページ診断を受け付けました。</h3><p>内容を確認し、2営業日以内に診断レポートをお送りします。</p></div>
+<div class="success" id="formSuccessConsult"><h3>事業相談を受け付けました。</h3><p>内容を確認し、2営業日以内にメールでご連絡します。</p></div>
 </div>
 </section>
 </main>
@@ -316,9 +316,10 @@ function validateForm(){
   return true;
 }
 
+let pendingRequestId = null;
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!validateForm())return;
+  if(submitButton.disabled || !validateForm())return;
 
   const type=currentType();
   submitButton.disabled=true;
@@ -333,7 +334,9 @@ form.addEventListener('submit',async e=>{
   sendingLabel.style.display='inline';
   setStatus('送信しています。');
 
+  if (!pendingRequestId) pendingRequestId = crypto.randomUUID();
   const payload=new URLSearchParams({
+    request_id:pendingRequestId,
     name:nameInput.value.trim(),
     email:emailInput.value.trim(),
     consult_type:type,
@@ -348,25 +351,29 @@ form.addEventListener('submit',async e=>{
   });
 
   try{
-    await fetch(GAS_URL,{
+    const res = await fetch(GAS_URL,{
       method:'POST',
-      mode:'no-cors',
+      mode:'cors',
       headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
       body:payload.toString(),
       redirect:'follow'
     });
-    trackEvent('lead_submission_unconfirmed',{consult_type:type});
+    if (!res.ok) throw new Error('HTTP '+res.status);
+    const result = await res.json();
+    if (result.ok !== true || result.status !== 'success' || result.request_id !== pendingRequestId) throw new Error('受付確認失敗');
+    trackEvent('generate_lead',{consult_type:type});
+    pendingRequestId = null;
     form.style.display='none';
     document.getElementById(type==='事業相談'?'formSuccessConsult':'formSuccessDiag').classList.add('show');
   }catch(err){
     console.error(err);
-    setStatus('送信できませんでした。通信環境をご確認のうえ、再度お試しください。','error');
+    setStatus('受付を確認できませんでした。入力内容は保持されていますので、再度送信してください。','error');
     submitButton.disabled=false;
     const sendingLabel=submitButton.querySelector('.submit-label-sending');
     if(sendingLabel)sendingLabel.style.display='none';
     submitButton.querySelectorAll('.submit-label-diagnosis,.submit-label-consultation').forEach(el=>el.style.display='');
     setModeVisibility(currentType());
-    setStatus('送信できませんでした。通信環境をご確認のうえ、再度お試しください。','error');
+    setStatus('受付を確認できませんでした。入力内容は保持されていますので、再度送信してください。','error');
   }
 });
 </script>
